@@ -5,6 +5,69 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>00-Template</title>
     <link rel="stylesheet" href="../src/css/master.css">
+    <link rel="stylesheet" href="css/animate.min.css">
+    <style>
+        main section h3.pk-name {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        main section h4 {
+            background-color: #fff9;
+            color: #0009;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 1.6rem;
+            margin: 0 auto;
+            padding: 0.4rem 1rem;
+            width: fit-content;
+        }
+
+        main section figure {
+            background-repeat: no-repeat;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            margin: 0 auto;
+            height: 192px;
+            width: 202px;
+        }
+        main section figure.alive {
+            background-position-x: 0px;
+        }
+        main section figure.attack {
+            background-position-x: -202px;
+        }
+        main section figure.feed {
+            background-position-x: -404px;
+        }
+        main section figure.dead {
+            background-position-x: -608px;
+        }
+        main section div.actions {
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            width: 150px;
+            button {
+                background: #fff9;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+                padding: 0.4rem 1rem;
+                transition: transform 0.2s ease-in;
+                &:hover {
+                    transform: scale(1.2);
+                }
+                span {
+                    font-size: 2rem;
+                }
+            }
+        }
+    </style>
+
 </head>
 <body class="js">
     <nav class="goback">
@@ -20,8 +83,72 @@
             <h3>Description</h3>
         </header>
         <section>
-            <h3 class="subtitle">Subtitle: </h3>
+            <h3 class="subtitle">Example:</h3>
+            <h3 class="pk-name"></h3>
+            <h4 class="pk-hp"></h4>
+            <figure class="pk-image animate__animated"></figure>
+            <div class="actions">
+                <button class="btn-attack">Attack <span>👊🏻</span></button>
+                <button class="btn-feed">Feed <span>🍲</span> </button>
+            </div>
         </section>
-    </main>    
+    </main>
+    <script>
+        // Elements
+        const pkName = document.querySelector('.pk-name');
+        const pkHp = document.querySelector('.pk-hp');
+        const pkImage = document.querySelector('.pk-image');
+
+        //Buttons
+        const btnAttack = document.querySelector('.btn-attack');
+        const btnFeed = document.querySelector('.btn-feed');
+
+        //Object
+        const pokemon = {
+            // Atributes
+            name: 'Snorlax',
+            type: 'Normal',
+            hp: 200,
+            image: 'imgs/snorlax-sprite.png',
+            status: 'alive', // ['alive', 'dead', 'attack', 'feed']
+
+            // Methods
+            render: function() {
+                pkName.innerHTML = `${this.name} <small>[${this.type}]</small>`;
+                pkImage.style.backgroundImage = `url(${this.image})`;
+                this.updateHp('animate__rubberBand');
+            },
+            updateHp: function(fx) {
+                pkHp.textContent = `HP: ${this.hp}`;
+                pkImage.classList.add(`${this.status}`, fx);
+
+            },
+            updateStatus: function() {},
+            attack: function() {
+                if(this.hp > 0) {
+                    this.hp -= 25;
+                    this.status = 'attack';
+                    this.updateHp('animate__wobble');
+                }
+            },
+            feed: function() {
+                if(this.hp < 200){
+                    this.hp += 25;
+                    this.status = 'feed';
+                    this.updateHp('animate__bounce');
+                }
+            }
+        }
+        pokemon.render();
+
+        // Events
+        btnAttack.addEventListener('click', function() {
+            pokemon.attack();
+        });
+        btnFeed.addEventListener('click', function() {
+            pokemon.feed();
+        });
+    </script>
+    
 </body>
 </html>
